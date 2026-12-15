@@ -835,8 +835,6 @@ input:focus-visible{
   user-select:none;
 }
 
-/* FOTO - SUDAH DIPERBAIKI */
-
 .polaroid .photo{
   flex:1;
 
@@ -875,11 +873,21 @@ input:focus-visible{
   left:0;
   right:0;
 
+  padding:0 10px;
+
   text-align:center;
 
-  font-size:22px;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:15px;
+  line-height:1.2;
 
   color:var(--rose-deep);
+}
+
+.polaroid .caption.heart-only{
+  font-style:normal;
+  font-size:22px;
 }
 
 .stack-hint{
@@ -1120,6 +1128,20 @@ footer.tiny{
   color:rgba(54,35,39,0.4);
 }
 
+
+/* Memories: warm ivory paper and handwritten-style serif captions */
+.stack-zone{width:min(280px,76vw);height:clamp(270px,88vw,345px);margin-bottom:26px}
+.polaroid{background:#fffdf9;border:1px solid #e7d4ce;border-radius:5px;padding:12px 12px 0;box-shadow:0 9px 24px rgba(86,51,62,.14),2px 3px 0 #e8d4cd}
+.polaroid .photo{min-height:0;background:#f1e7df;border-radius:2px}
+.polaroid .caption{position:static;flex:0 0 54px;display:flex;align-items:center;justify-content:center;padding:6px 7px;text-align:center;font-family:'Fraunces',Georgia,serif;font-weight:500;font-style:italic;font-size:clamp(15px,4.2vw,18px);line-height:1.25;color:#825261;overflow-wrap:anywhere}
+.polaroid .caption.heart-only{font-size:25px;color:#bb657e;font-style:normal}
+#view-memories .feature-title{color:#754353;font-weight:600}
+#view-memories .feature-sub{color:#69565b}
+@media(max-width:360px){.polaroid .caption{flex-basis:48px;font-size:15px}.polaroid{padding:10px 10px 0}}
+.track-card .track-label{color:#825261;font-weight:600;font-size:15px}
+.track-search{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px;background:#f7eee9;border:1px solid #ecdcd4;border-radius:10px;color:#583f47;text-decoration:none;font-size:13px;font-weight:600;min-height:80px}
+.track-search strong{display:block;font-size:15px;color:#362327;margin-bottom:4px}.track-search span{display:block;color:#69565b}.track-search .spotify-link{white-space:nowrap;color:#fff;background:#216641;padding:10px 12px;border-radius:20px}
+
 </style>
 </head>
 
@@ -1139,9 +1161,9 @@ footer.tiny{
   >
 
     <h1 class="landing-title">
-      About
+      Happy Mensiversary
       <br>
-      <em>Happy Mensiversary Shelby</em> ♥
+      <em>Shelby</em> ♥
     </h1>
 
     <p class="landing-sub">
@@ -1421,18 +1443,18 @@ footer.tiny{
         For Shelby,
       </h3>
 
-     <p>
-       Happy mensiversary, sayang. It’s crazy to think about how far we’ve come. What started as simple conversations somehow turned into something so special, and now, you’ve become my favorite person, my safe place, and the home my heart always wants to come back to.
-     </p>
+      <p>
+        Happy mensiversary, sayang. It’s crazy to think about how far we’ve come. What started as simple conversations somehow turned into something so special, and now, you’ve become my favorite person, my safe place, and the home my heart always wants to come back to.
+      </p>
 
       <p>
         Thank you for always staying, being patient with me, understanding me, and choosing us even when things aren’t always easy. I’m grateful for every little moment we’ve shared, and for how you make even the ordinary days feel special. If I could choose again, in every lifetime, I’d still choose you.
       </p>
-      
+
       <p>
         I hope this is just one of many mensiversaries we’ll celebrate together, and that we’ll keep loving, growing, and choosing each other every day. I love you more than words could ever explain. Always you, always us.
       </p>
-      
+
       <div class="letter-sign">
         With all my love, Kavi
       </div>
@@ -1817,16 +1839,18 @@ footer.tiny{
 
   /* =========================
      MEMORIES
+     Urutan foto: photo1 -> photo6
+     (foto 1 muncul paling atas, klik untuk lanjut ke foto berikutnya)
      ========================= */
 
   var memoriesData = [
 
-    { image:'photo1.jpg', angle:-7 },
-    { image:'photo2.jpg', angle:5 },
-    { image:'photo3.jpg', angle:-3 },
-    { image:'photo4.jpg', angle:8 },
-    { image:'photo5.jpg', angle:-5 },
-    { image:'photo6.jpg', angle:4 },
+    { image:'photo1.jpg', angle:-7, caption:'we were just friends' },
+    { image:'photo2.jpg', angle:5,  caption:'we are dating' },
+    { image:'photo3.jpg', angle:-3, caption:'random pict' },
+    { image:'photo4.jpg', angle:8,  caption:'birthday shelby' },
+    { image:'photo5.jpg', angle:-5, caption:'♥' },
+    { image:'photo6.jpg', angle:4,  caption:'we walk in newyork in summer' }
 
   ];
 
@@ -1878,11 +1902,11 @@ footer.tiny{
           'px)';
 
 
-        /*
-          BAGIAN INI YANG DIPERBAIKI.
-          Sekarang gambar benar-benar
-          dimasukkan ke dalam polaroid.
-        */
+        var capClass =
+          (m.caption === '♥')
+            ? 'caption heart-only'
+            : 'caption';
+
 
         card.innerHTML =
 
@@ -1895,7 +1919,9 @@ footer.tiny{
 
           '</div>' +
 
-          '<div class="caption">♥</div>';
+          '<div class="' + capClass + '">' +
+            m.caption +
+          '</div>';
 
 
         card.addEventListener(
@@ -2053,22 +2079,9 @@ footer.tiny{
      ========================= */
 
   var tracks = [
-
-     {
-      id:'1bYRmNYrXbzbLq1CEBZHRe',
-      label:'A Piece of You'
-    },
-
-    {
-      id:'7BqBn9nzAq8spo5e7cZ0dJ',
-      label:'Just The Way You Are'
-    },
-
-    {
-      id:'5y2ijHECwFYWqcAHKTZgzD',
-      label:'Risk It All'
-    }
-
+    { id:'704CLzTYm3TWTxpWB0YAvw', label:'Panasea', artist:'rumahsakit' },
+    { id:null, label:'Terus Melaju', artist:'The Marsoedi', search:'https://open.spotify.com/search/Terus%20Melaju%20The%20Marsoedi' },
+    { id:'3kYUCd9hQ9FNcX47LJOxYp', label:'Merengkuh Mesra', artist:'Putra Timur' }
   ];
 
 
@@ -2103,30 +2116,28 @@ footer.tiny{
           'track-card';
 
 
-        card.innerHTML =
+        var label = document.createElement('div');
+        label.className = 'track-label';
+        label.textContent = t.label + ' · ' + t.artist;
+        card.appendChild(label);
 
-          '<div class="track-label">' +
-            t.label +
-          '</div>' +
-
-          '<iframe src="' +
-
-            'https://open.spotify.com/embed/track/' +
-
-            t.id +
-
-            '?utm_source=generator&theme=0"' +
-
-            ' height="80"' +
-
-            ' frameborder="0"' +
-
-            ' allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"' +
-
-            ' loading="lazy">' +
-
-          '</iframe>';
-
+        if(t.id){
+          var player = document.createElement('iframe');
+          player.src = 'https://open.spotify.com/embed/track/' + t.id + '?utm_source=generator&theme=0';
+          player.height = '80';
+          player.title = t.label + ' by ' + t.artist;
+          player.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+          player.loading = 'lazy';
+          card.appendChild(player);
+        }else{
+          var link = document.createElement('a');
+          link.className = 'track-search';
+          link.href = t.search;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.innerHTML = '<div><strong>Terus Melaju</strong><span>The Marsoedi</span></div><span class="spotify-link">Open Spotify</span>';
+          card.appendChild(link);
+        }
 
         wrap.appendChild(card);
 
